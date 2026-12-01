@@ -3,338 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Abdulhabib Hasibuan — Information Systems Graduate and aspiring Web Developer.">
+  <meta name="description" content="Abdulhabib Hasibuan — Information Systems Graduate specializing in Web Development, IT Support, and Administration.">
   <meta name="theme-color" content="#0f172a">
   <title>Abdulhabib Hasibuan | Information Systems Graduate</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
   <script>
     (() => {
       try {
         const theme = localStorage.getItem('portfolio-theme') || localStorage.getItem('theme');
-        if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
+        if (theme === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.classList.add('dark-mode');
+          document.documentElement.style.colorScheme = 'dark';
+        }
       } catch {}
     })();
   </script>
-
-<style id="dark-mode-fix">
-body.dark-mode {
-  background: #0b1220 !important;
-  color: #e5e7eb !important;
-}
-
-body.dark-mode .nav-wrap {
-  background: rgba(15, 23, 42, 0.96) !important;
-  border-color: #334155 !important;
-}
-
-body.dark-mode .brand,
-body.dark-mode .nav-links a,
-body.dark-mode .hero h1,
-body.dark-mode .section-heading h2,
-body.dark-mode .contact h3,
-body.dark-mode .education-card h3,
-body.dark-mode .academic h3,
-body.dark-mode .project-card h3,
-body.dark-mode .timeline-item h3 {
-  color: #f8fafc !important;
-}
-
-body.dark-mode .nav-links a:hover,
-body.dark-mode .quick-links a:hover {
-  color: #7dd3fc !important;
-}
-
-body.dark-mode .hero .lead,
-body.dark-mode .hero .intro,
-body.dark-mode .section p,
-body.dark-mode .project-note,
-body.dark-mode .muted,
-body.dark-mode .academic p,
-body.dark-mode .contact p {
-  color: #cbd5e1 !important;
-}
-
-body.dark-mode .section,
-body.dark-mode .section-light {
-  background: #111827 !important;
-  color: #e5e7eb !important;
-}
-
-body.dark-mode .section-dark {
-  background: #0b1220 !important;
-  color: #e5e7eb !important;
-}
-
-body.dark-mode .education-card,
-body.dark-mode .project-card,
-body.dark-mode .skills span,
-body.dark-mode .tech-list span {
-  background: #1e293b !important;
-  color: #e2e8f0 !important;
-  border-color: #475569 !important;
-}
-
-body.dark-mode .tag {
-  background: #164e63 !important;
-  color: #bae6fd !important;
-}
-
-body.dark-mode .secondary {
-  color: #f8fafc !important;
-  border-color: #64748b !important;
-}
-
-body.dark-mode .primary {
-  background: #38bdf8 !important;
-  color: #082f49 !important;
-}
-
-body.dark-mode .email-link {
-  color: #7dd3fc !important;
-  border-color: #38bdf8 !important;
-}
-
-body.dark-mode .portrait-glow {
-  background: #172554 !important;
-  border-color: #334155 !important;
-}
-
-body.dark-mode .lang-btn,
-body.dark-mode .theme-btn {
-  background: #1e293b !important;
-  color: #f8fafc !important;
-  border-color: #64748b !important;
-}
-
-body.dark-mode .nav-links {
-  background: #0f172a !important;
-}
-
-body.dark-mode footer {
-  background: #020617 !important;
-  color: #cbd5e1 !important;
-}
-
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  padding: 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #0f172a;
-  font-size: 18px;
-  cursor: pointer;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.theme-btn:hover {
-  transform: translateY(-1px);
-}
-
-.nav {
-  gap: 12px;
-}
-
-@media (max-width: 760px) {
-  .nav {
-    gap: 9px;
-  }
-
-  .nav-links {
-    background: #ffffff;
-  }
-}
-</style>
-
-
-
-
-
-
-
-<style id="portfolio-final-fixes">
-/* Tombol bahasa dan tema di navigasi */
-.nav {
-  flex-wrap: nowrap;
-}
-#langToggle, #themeToggle {
-  flex: 0 0 auto;
-  min-width: 40px;
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #fff;
-  color: #0f172a;
-  font-weight: 700;
-  cursor: pointer;
-}
-#themeToggle {
-  font-size: 17px;
-  padding: 7px 10px;
-}
-
-/* Proyek */
-.project-details {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid #e2e8f0;
-}
-.project-details h4 {
-  margin: 0 0 10px;
-  font-size: 17px;
-}
-.project-details ul {
-  padding-left: 22px;
-  margin: 8px 0 16px;
-}
-.project-details li {
-  margin: 7px 0;
-  color: #475569;
-}
-.project-details p {
-  margin: 7px 0;
-}
-
-/* Sertifikat */
-#sertifikat {
-  scroll-margin-top: 90px;
-}
-.certificate-intro {
-  color: #64748b;
-}
-.certificate-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 24px;
-}
-.certificate-links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 18px;
-  border-radius: 9px;
-  background: #2563eb;
-  color: #fff;
-  font-weight: 700;
-}
-.certificate-links a:hover {
-  background: #1d4ed8;
-}
-
-/* Dark mode */
-body.dark-mode {
-  background: #0f172a !important;
-  color: #e2e8f0 !important;
-}
-body.dark-mode .nav-wrap {
-  background: rgba(15, 23, 42, .97) !important;
-  border-color: #334155 !important;
-}
-body.dark-mode .brand,
-body.dark-mode .nav-links a,
-body.dark-mode .hero h1,
-body.dark-mode .section-heading h2,
-body.dark-mode .contact h3,
-body.dark-mode .timeline-item h3,
-body.dark-mode .education-card h3,
-body.dark-mode .academic h3,
-body.dark-mode .project-card h3,
-body.dark-mode .project-details h4 {
-  color: #f8fafc !important;
-}
-body.dark-mode .section,
-body.dark-mode #sertifikat {
-  background: #0f172a !important;
-  color: #e2e8f0 !important;
-}
-body.dark-mode .section-light {
-  background: #111c30 !important;
-  color: #e2e8f0 !important;
-}
-body.dark-mode .section-dark {
-  background: #070d18 !important;
-  color: #f8fafc !important;
-}
-body.dark-mode .intro,
-body.dark-mode .lead,
-body.dark-mode .two-col p,
-body.dark-mode .academic p,
-body.dark-mode .contact p,
-body.dark-mode .project-card p,
-body.dark-mode .project-details li,
-body.dark-mode .certificate-intro,
-body.dark-mode .muted {
-  color: #cbd5e1 !important;
-}
-body.dark-mode .education-card,
-body.dark-mode .project-card {
-  background: #1e293b !important;
-  color: #f8fafc !important;
-  border-color: #475569 !important;
-}
-body.dark-mode .skills span,
-body.dark-mode .tech-list span,
-body.dark-mode .tag {
-  background: #26364d !important;
-  color: #e2e8f0 !important;
-  border-color: #475569 !important;
-}
-body.dark-mode .project-details {
-  border-color: #475569 !important;
-}
-body.dark-mode .quick-links,
-body.dark-mode .quick-links a,
-body.dark-mode .email-link {
-  color: #7dd3fc !important;
-}
-body.dark-mode #langToggle,
-body.dark-mode #themeToggle {
-  background: #1e293b !important;
-  color: #f8fafc !important;
-  border-color: #64748b !important;
-}
-body.dark-mode .nav-links {
-  background: #0f172a !important;
-}
-body.dark-mode .certificate-links a {
-  background: #2563eb !important;
-  color: white !important;
-}
-body.dark-mode footer {
-  background: #070d18 !important;
-  color: #cbd5e1 !important;
-}
-@media (max-width: 760px) {
-  .nav {
-    gap: 10px;
-  }
-  .nav .brand {
-    font-size: 16px;
-  }
-  #langToggle, #themeToggle {
-    min-width: 36px;
-    padding: 6px 8px;
-  }
-}
-</style>
-
 </head>
 <body>
+  <a class="skip-link" href="#home" data-en="Skip to main content" data-id="Lewati ke konten utama">Skip to main content</a>
+
   <header class="nav-wrap">
-    <nav class="container nav">
+    <nav class="container nav" aria-label="Primary navigation">
       <a class="brand" href="#home" aria-label="Abdulhabib Hasibuan home"><span>AH</span> Abdulhabib</a>
-      <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
       <div class="nav-links" id="primary-navigation">
         <a href="#about" data-en="About" data-id="Tentang">About</a>
         <a href="#experience" data-en="Experience" data-id="Pengalaman">Experience</a>
@@ -342,53 +37,67 @@ body.dark-mode footer {
         <a href="#projects" data-en="Projects" data-id="Proyek">Projects</a>
         <a href="#contact" data-en="Contact" data-id="Kontak">Contact</a>
       </div>
-      <button id="langToggle" class="lang-btn" aria-label="Switch language">ID</button>
-      <button id="themeToggle" class="lang-btn theme-btn"
-        type="button" aria-label="Aktifkan dark mode"
-        title="Aktifkan dark mode" aria-pressed="false">🌙</button>
-
-      
+      <div class="nav-controls">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">ID</button>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Activate dark mode" title="Activate dark mode" aria-pressed="false">🌙</button>
+        <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+      </div>
     </nav>
   </header>
 
   <main id="home">
-    <section class="hero container">
-      <div class="hero-copy">
-        <p class="eyebrow" data-en="INFORMATION SYSTEMS GRADUATE" data-id="LULUSAN SISTEM INFORMASI">INFORMATION SYSTEMS GRADUATE</p>
-        <h1>Abdulhabib<br><span>Hasibuan.</span></h1>
-        <p class="lead" data-en="Information Systems Graduate · Web Development · Information Technology"
-           data-id="Lulusan Sistem Informasi · Web Development · Teknologi Informasi">
-          Information Systems Graduate · Web Development · Information Technology
-        </p>
-        <p class="intro" data-en="A Bachelor of Information Systems graduate from Universitas Pamulang with a foundation in web development, database management, system analysis, and professional customer service."
-           data-id="Lulusan S1 Sistem Informasi Universitas Pamulang dengan dasar kemampuan dalam pengembangan website, pengelolaan basis data, analisis sistem, dan pelayanan profesional.">
-          A Bachelor of Information Systems graduate from Universitas Pamulang with a foundation in web development, database management, system analysis, and professional customer service.
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="#projects" data-en="View projects" data-id="Lihat proyek">View projects</a>
-          <a class="btn secondary" href="mailto:abdulhabib.hasibuan.id@gmail.com" data-en="Contact me" data-id="Hubungi saya">Contact me</a>
+    <div class="hero-wrap">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-anim-title" data-en="INFORMATION SYSTEMS GRADUATE" data-id="LULUSAN SISTEM INFORMASI">INFORMATION SYSTEMS GRADUATE</p>
+          <h1 id="hero-title" class="hero-anim-title">Abdulhabib<br><span>Hasibuan.</span></h1>
+          <p class="lead hero-anim-desc"
+             data-en="Information Systems Graduate · Web Development · IT Support · Administration"
+             data-id="Lulusan Sistem Informasi · Web Development · IT Support · Administrasi">
+            Information Systems Graduate · Web Development · IT Support · Administration
+          </p>
+          <p class="intro hero-anim-desc"
+             data-en="A Bachelor of Information Systems graduate from Universitas Pamulang with a foundation in web development, database management, system analysis, IT support, and professional administration &amp; customer service."
+             data-id="Lulusan S1 Sistem Informasi Universitas Pamulang dengan dasar kemampuan dalam pengembangan website, pengelolaan basis data, analisis sistem, IT support, serta administrasi dan pelayanan profesional.">
+            A Bachelor of Information Systems graduate from Universitas Pamulang with a foundation in web development, database management, system analysis, IT support, and professional administration &amp; customer service.
+          </p>
+          <div class="actions hero-anim-actions">
+            <a class="btn primary" href="#projects" data-en="View projects" data-id="Lihat proyek">View projects</a>
+            <a class="btn secondary" href="mailto:abdulhabib.hasibuan.id@gmail.com" data-en="Contact me" data-id="Hubungi saya">Contact me</a>
+          </div>
+          <div class="quick-links hero-anim-actions">
+            <a href="mailto:abdulhabib.hasibuan.id@gmail.com">Email</a>
+            <a href="https://github.com/DRKNETKING" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="#sertifikat" data-en="Certificates" data-id="Sertifikat">Certificates</a>
+            <span>Tangerang Selatan, Banten</span>
+          </div>
         </div>
-        <div class="quick-links">
-          <a href="mailto:abdulhabib.hasibuan.id@gmail.com">Email</a>
-          <a href="https://github.com/DRKNETKING" target="_blank" rel="noreferrer">GitHub ↗</a>
-
-          <span>Tangerang Selatan, Banten</span>
+        <div class="portrait-card hero-anim-media">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <picture>
+            <source srcset="assets/profile.webp" type="image/webp">
+            <img src="assets/profile.jpeg"
+                 alt="Abdulhabib Hasibuan wearing formal graduation attire"
+                 width="712"
+                 height="728"
+                 fetchpriority="high"
+                 decoding="async">
+          </picture>
+          <div class="portrait-caption">
+            <strong>ABDULHABIB HASIBUAN</strong>
+            <span data-en="Bachelor of Information Systems" data-id="Sarjana Sistem Informasi">Bachelor of Information Systems</span>
+          </div>
         </div>
-      </div>
-      <div class="portrait-card">
-        <div class="portrait-glow"></div>
-        <img src="assets/profile.jpeg" alt="Abdulhabib Hasibuan wearing formal graduation attire">
-        <div class="portrait-caption">
-          <strong>ABDULHABIB HASIBUAN</strong>
-          <span data-en="Bachelor of Information Systems" data-id="Sarjana Sistem Informasi">Bachelor of Information Systems</span>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section id="about" class="section container">
-      <div class="section-heading"><span>01</span><h2 data-en="About me" data-id="Tentang saya">About me</h2></div>
+      <div class="section-heading reveal">
+        <span>01</span>
+        <h2 data-en="About me" data-id="Tentang saya">About me</h2>
+      </div>
       <div class="two-col">
-        <div>
+        <div class="reveal">
           <p data-en="I am passionate about building practical digital solutions and continuously improving my technical skills. My academic project and professional experience have trained me to work carefully, communicate clearly, and collaborate with others."
              data-id="Saya tertarik membangun solusi digital yang bermanfaat dan terus meningkatkan kemampuan teknis. Pengalaman proyek akademik dan profesional melatih saya untuk bekerja teliti, berkomunikasi dengan baik, dan berkolaborasi dengan tim.">
             I am passionate about building practical digital solutions and continuously improving my technical skills. My academic project and professional experience have trained me to work carefully, communicate clearly, and collaborate with others.
@@ -398,32 +107,150 @@ body.dark-mode footer {
             I am open to entry-level opportunities in web development, information systems, IT support, administration, and related technology roles.
           </p>
         </div>
-        <div class="skills">
-          <span>PHP</span><span>MySQL / MariaDB</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>System Analysis</span><span>Black Box Testing</span><span>Microsoft Office</span>
+        <div class="about-highlights reveal">
+          <div class="highlight-card">
+            <strong data-en="Administration &amp; Data Management" data-id="Administrasi &amp; Pengelolaan Data">Administration &amp; Data Management</strong>
+            <p data-en="Structured document handling, data entry accuracy, office suites, and professional customer service."
+               data-id="Pengelolaan dokumen terstruktur, ketelitian pencatatan data, Microsoft Office, dan pelayanan profesional.">
+              Structured document handling, data entry accuracy, office suites, and professional customer service.
+            </p>
+          </div>
+          <div class="highlight-card">
+            <strong data-en="IT Support &amp; Web Development" data-id="IT Support &amp; Pengembangan Web">IT Support &amp; Web Development</strong>
+            <p data-en="First-line computer troubleshooting, client technical assistance, and web applications with PHP &amp; MySQL."
+               data-id="Penanganan awal kendala komputer, bantuan teknis client, serta pengembangan aplikasi web dengan PHP &amp; MySQL.">
+              First-line computer troubleshooting, client technical assistance, and web applications with PHP &amp; MySQL.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-light">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>02</span>
+          <h2 data-en="Skills &amp; Competencies" data-id="Keahlian &amp; Kompetensi">Skills &amp; Competencies</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-category reveal">
+            <div class="skill-cat-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3 data-en="Microsoft Office" data-id="Microsoft Office">Microsoft Office</h3>
+            </div>
+            <div class="skills">
+              <span>Microsoft Word</span>
+              <span>Microsoft Excel</span>
+              <span>Microsoft PowerPoint</span>
+              <span>Microsoft Office</span>
+            </div>
+          </article>
+
+          <article class="skill-category reveal">
+            <div class="skill-cat-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h3 data-en="Administration" data-id="Administrasi">Administration</h3>
+            </div>
+            <div class="skills">
+              <span data-en="Administration &amp; Data Management" data-id="Administrasi dan Pengelolaan Data">Administration &amp; Data Management</span>
+            </div>
+          </article>
+
+          <article class="skill-category reveal">
+            <div class="skill-cat-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <h3 data-en="Programming &amp; Web Development" data-id="Programming &amp; Web Development">Programming &amp; Web Development</h3>
+            </div>
+            <div class="skills">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>PHP</span>
+              <span>MySQL / MariaDB</span>
+              <span>System Analysis</span>
+              <span>Black Box Testing</span>
+            </div>
+          </article>
+
+          <article class="skill-category reveal">
+            <div class="skill-cat-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <h3 data-en="Tools" data-id="Tools">Tools</h3>
+            </div>
+            <div class="skills">
+              <span>Google Workspace</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="experience" class="section section-dark">
       <div class="container">
-        <div class="section-heading"><span>02</span><h2 data-en="Experience" data-id="Pengalaman">Experience</h2></div>
-        <article class="timeline-item">
-          <div class="date">Aug 2018 — May 2022</div>
-          <div>
-            <h3>Receptionist</h3>
-            <h4>PT Bank CIMB Niaga Tbk · Bintaro Sector 7, Tangerang Selatan</h4>
-            <p data-en="Welcomed and assisted customers and visitors professionally; provided initial service information; handled telephone communications; maintained orderly visitor administration; recorded service information; and coordinated with relevant teams to support customer needs."
-               data-id="Menyambut dan melayani nasabah serta tamu secara profesional; memberikan informasi awal layanan; menangani komunikasi telepon; menjaga administrasi penerimaan tamu; mencatat informasi pelayanan; dan berkoordinasi dengan bagian terkait untuk membantu kebutuhan nasabah.">
-              Welcomed and assisted customers and visitors professionally; provided initial service information; handled telephone communications; maintained orderly visitor administration; recorded service information; and coordinated with relevant teams to support customer needs.
-            </p>
-          </div>
-        </article>
+        <div class="section-heading reveal">
+          <span>03</span>
+          <h2 data-en="Experience" data-id="Pengalaman">Experience</h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="date">Aug 2018 — May 2022</div>
+            <div>
+              <h3>Receptionist</h3>
+              <h4>PT Bank CIMB Niaga Tbk · Bintaro Sector 7, Tangerang Selatan</h4>
+              <p data-en="Welcomed and assisted customers and visitors professionally; provided initial service information; handled telephone communications; maintained orderly visitor administration; recorded service information; and coordinated with relevant teams to support customer needs."
+                 data-id="Menyambut dan melayani nasabah serta tamu secara profesional; memberikan informasi awal layanan; menangani komunikasi telepon; menjaga administrasi penerimaan tamu; mencatat informasi pelayanan; dan berkoordinasi dengan bagian terkait untuk membantu kebutuhan nasabah.">
+                Welcomed and assisted customers and visitors professionally; provided initial service information; handled telephone communications; maintained orderly visitor administration; recorded service information; and coordinated with relevant teams to support customer needs.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="date" data-en="Work Experience" data-id="Pengalaman Kerja">Work Experience</div>
+            <div>
+              <h3 data-en="Operator Warnet (Computer &amp; Client Support)" data-id="Operator Warnet">Operator Warnet (Computer &amp; Client Support)</h3>
+              <h4>Arafah Game Center</h4>
+              <ul class="timeline-list">
+                <li data-en="Assisted clients when they experienced problems with computers."
+                    data-id="Membantu client ketika mengalami masalah pada komputer.">
+                  Assisted clients when they experienced problems with computers.
+                </li>
+                <li data-en="Performed initial checks and first-line handling for computer issues."
+                    data-id="Melakukan pengecekan dan penanganan awal terhadap kendala komputer.">
+                  Performed initial checks and first-line handling for computer issues.
+                </li>
+                <li data-en="Assisted clients in using computers and internet cafe facilities."
+                    data-id="Membantu client menggunakan komputer dan fasilitas warnet.">
+                  Assisted clients in using computers and internet cafe facilities.
+                </li>
+                <li data-en="Ensured computers remained in good working condition and ready to use."
+                    data-id="Memastikan komputer dapat digunakan dengan baik.">
+                  Ensured computers remained in good working condition and ready to use.
+                </li>
+                <li data-en="Provided customer service and technical assistance to clients."
+                    data-id="Memberikan pelayanan dan bantuan teknis kepada client.">
+                  Provided customer service and technical assistance to clients.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="education" class="section container">
-      <div class="section-heading"><span>03</span><h2 data-en="Education" data-id="Pendidikan">Education</h2></div>
-      <article class="education-card">
+      <div class="section-heading reveal">
+        <span>04</span>
+        <h2 data-en="Education" data-id="Pendidikan">Education</h2>
+      </div>
+      <article class="education-card reveal">
         <div>
           <h3>Universitas Pamulang</h3>
           <p data-en="Bachelor of Information Systems (S1)" data-id="Sarjana (S1) Sistem Informasi">Bachelor of Information Systems (S1)</p>
@@ -431,7 +258,7 @@ body.dark-mode footer {
         </div>
         <div class="gpa">GPA<br><strong>3.51</strong><small>/ 4.00</small></div>
       </article>
-      <div class="academic">
+      <div class="academic reveal">
         <h3 data-en="Final project" data-id="Tugas akhir">Final project</h3>
         <p><strong>Perancangan Sistem Informasi Manajemen Akademik Berbasis Website dengan Metode Agile Scrum — Studi Kasus SMP Insan Madani 8</strong></p>
         <p data-en="Developed an academic management information system using PHP and MariaDB. Applied Agile Scrum from requirements analysis, sprint planning, development, testing, to evaluation. Feature testing used the Black Box Testing method."
@@ -443,85 +270,170 @@ body.dark-mode footer {
 
     <section id="projects" class="section section-light">
       <div class="container">
-        <div class="section-heading"><span>04</span><h2 data-en="Featured project" data-id="Proyek unggulan">Featured project</h2></div>
-        <article class="project-card">
-          <div class="project-top"><span class="project-number">01</span><span class="tag">Academic Information System</span></div>
-          <h3>Academic Management Information System</h3>
-          <p data-en="A web-based system designed to support school academic data management, including teachers, students, classes, subjects, schedules, attendance, assessments, report cards, users, academic years, and reports."
-             data-id="Sistem berbasis website untuk mendukung pengelolaan data akademik sekolah, meliputi guru, siswa, kelas, mata pelajaran, jadwal, absensi, penilaian, rapor, pengguna, tahun ajaran, dan laporan.">
-            A web-based system designed to support school academic data management, including teachers, students, classes, subjects, schedules, attendance, assessments, report cards, users, academic years, and reports.
-          </p>
-          <div class="tech-list">
-            <span>PHP</span><span>MariaDB</span><span>HTML/CSS</span>
-            <span>JavaScript</span><span>Agile Scrum</span>
-            <span>Black Box Testing</span>
-          </div>
-          <div class="project-details">
-            <h4 data-en="Project scope" data-id="Ruang lingkup proyek">Ruang lingkup proyek</h4>
-            <ul>
-              <li data-en="Academic data management: students, teachers, classes, and subjects."
-                  data-id="Pengelolaan data akademik: siswa, guru, kelas, dan mata pelajaran.">
-                  Pengelolaan data akademik: siswa, guru, kelas, dan mata pelajaran.</li>
-              <li data-en="Class schedules and student attendance."
-                  data-id="Jadwal pelajaran dan absensi siswa.">
-                  Jadwal pelajaran dan absensi siswa.</li>
-              <li data-en="Assessments, grade recaps, and report cards."
-                  data-id="Penilaian, rekap nilai, dan rapor.">
-                  Penilaian, rekap nilai, dan rapor.</li>
-              <li data-en="User management, academic years, and reports."
-                  data-id="Manajemen pengguna, tahun ajaran, dan laporan.">
-                  Manajemen pengguna, tahun ajaran, dan laporan.</li>
-            </ul>
-            <p><strong>Metode:</strong> Agile Scrum</p>
-            <p><strong>Pengujian:</strong> Black Box Testing</p>
-            <p class="project-note"
-               data-en="Demo and a dedicated public repository are not linked yet."
-               data-id="Demo dan repository publik khusus proyek belum ditautkan.">
-               Demo dan repository publik khusus proyek belum ditautkan.
-            </p>
+        <div class="section-heading reveal">
+          <span>05</span>
+          <h2 data-en="Featured project" data-id="Proyek unggulan">Featured project</h2>
+        </div>
+        <article class="project-card reveal">
+          <div class="project-layout">
+            <div class="project-media">
+              <img src="assets/project-akademik.webp"
+                   alt="Interface preview of Academic Management Information System for SMP Insan Madani 8"
+                   width="960"
+                   height="540"
+                   loading="lazy"
+                   decoding="async">
+            </div>
+            <div>
+              <div class="project-top">
+                <span class="project-number">01</span>
+                <span class="tag">Academic Information System</span>
+              </div>
+              <h3>Academic Management Information System</h3>
+              <p data-en="A web-based system designed to support school academic data management, including teachers, students, classes, subjects, schedules, attendance, assessments, report cards, users, academic years, and reports."
+                 data-id="Sistem berbasis website untuk mendukung pengelolaan data akademik sekolah, meliputi guru, siswa, kelas, mata pelajaran, jadwal, absensi, penilaian, rapor, pengguna, tahun ajaran, dan laporan.">
+                A web-based system designed to support school academic data management, including teachers, students, classes, subjects, schedules, attendance, assessments, report cards, users, academic years, and reports.
+              </p>
+              <div class="tech-list">
+                <span>PHP</span>
+                <span>MariaDB</span>
+                <span>HTML/CSS</span>
+                <span>JavaScript</span>
+                <span>Agile Scrum</span>
+                <span>Black Box Testing</span>
+              </div>
+              <div class="project-details">
+                <h4 data-en="Project scope" data-id="Ruang lingkup proyek">Project scope</h4>
+                <ul>
+                  <li data-en="Academic data management: students, teachers, classes, and subjects."
+                      data-id="Pengelolaan data akademik: siswa, guru, kelas, dan mata pelajaran.">
+                    Academic data management: students, teachers, classes, and subjects.
+                  </li>
+                  <li data-en="Class schedules and student attendance."
+                      data-id="Jadwal pelajaran dan absensi siswa.">
+                    Class schedules and student attendance.
+                  </li>
+                  <li data-en="Assessments, grade recaps, and report cards."
+                      data-id="Penilaian, rekap nilai, dan rapor.">
+                    Assessments, grade recaps, and report cards.
+                  </li>
+                  <li data-en="User management, academic years, and reports."
+                      data-id="Manajemen pengguna, tahun ajaran, dan laporan.">
+                    User management, academic years, and reports.
+                  </li>
+                </ul>
+                <div class="project-meta">
+                  <p><strong data-en="Method:" data-id="Metode:">Method:</strong> Agile Scrum</p>
+                  <p><strong data-en="Testing:" data-id="Pengujian:">Testing:</strong> Black Box Testing</p>
+                </div>
+                <p class="project-note"
+                   data-en="Demo and a dedicated public repository are not linked yet."
+                   data-id="Demo dan repository publik khusus proyek belum ditautkan.">
+                  Demo and a dedicated public repository are not linked yet.
+                </p>
+              </div>
+            </div>
           </div>
         </article>
-        <p class="project-note" data-en="More projects will be added as my portfolio grows." data-id="Proyek lainnya akan ditambahkan seiring perkembangan portofolio.">More projects will be added as my portfolio grows.</p>
+        <p class="project-note reveal" data-en="More projects will be added as my portfolio grows." data-id="Proyek lainnya akan ditambahkan seiring perkembangan portofolio.">More projects will be added as my portfolio grows.</p>
       </div>
     </section>
 
-    <section id="contact" class="section container contact">
-      <div class="section-heading"><span>05</span><h2 data-en="Let's connect" data-id="Mari terhubung">Let's connect</h2></div>
-      <h3 data-en="Open to opportunities and meaningful collaborations." data-id="Terbuka untuk peluang dan kolaborasi yang bermakna.">Open to opportunities and meaningful collaborations.</h3>
-      <p data-en="For professional inquiries, project discussions, or entry-level opportunities, feel free to reach out."
-         data-id="Untuk kebutuhan profesional, diskusi proyek, atau peluang entry-level, silakan hubungi saya.">
-        For professional inquiries, project discussions, or entry-level opportunities, feel free to reach out.
+    <section id="sertifikat" class="section container">
+      <div class="section-heading reveal">
+        <span>06</span>
+        <h2 data-en="Certificates &amp; Supporting Documents" data-id="Sertifikat &amp; Dokumen Pendukung">Certificates &amp; Supporting Documents</h2>
+      </div>
+      <p class="certificate-intro reveal"
+         data-en="Supporting certificates and documents can be opened as PDF files through the cards below."
+         data-id="Dokumen sertifikat pendukung dapat dibuka dalam format PDF melalui kartu berikut.">
+        Supporting certificates and documents can be opened as PDF files through the cards below.
       </p>
-      <a class="email-link" href="mailto:abdulhabib.hasibuan.id@gmail.com">abdulhabib.hasibuan.id@gmail.com ↗</a>
+      <div class="certificates-grid">
+        <article class="cert-card reveal">
+          <div>
+            <div class="cert-head">
+              <div class="cert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <span class="cert-badge">BNSP</span>
+            </div>
+            <h3 data-en="BNSP Competency Certificate" data-id="Sertifikat Kompetensi BNSP">BNSP Competency Certificate</h3>
+            <p data-en="Official national competency certification document from Badan Nasional Sertifikasi Profesi (BNSP)."
+               data-id="Dokumen sertifikasi kompetensi resmi dari Badan Nasional Sertifikasi Profesi (BNSP).">
+              Official national competency certification document from Badan Nasional Sertifikasi Profesi (BNSP).
+            </p>
+          </div>
+          <a class="btn cert-btn" href="sertifikat/sertifikat-bnsp.pdf" target="_blank" rel="noopener noreferrer"
+             data-en="View BNSP Certificate (PDF)" data-id="Lihat Sertifikat BNSP (PDF)">View BNSP Certificate (PDF)</a>
+        </article>
+
+        <article class="cert-card reveal">
+          <div>
+            <div class="cert-head">
+              <div class="cert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <span class="cert-badge">TOEFL</span>
+            </div>
+            <h3 data-en="TOEFL Certificate" data-id="Sertifikat TOEFL">TOEFL Certificate</h3>
+            <p data-en="English proficiency certification document (TOEFL) supporting professional communication."
+               data-id="Dokumen sertifikat kemampuan bahasa Inggris (TOEFL) untuk mendukung komunikasi profesional.">
+              English proficiency certification document (TOEFL) supporting professional communication.
+            </p>
+          </div>
+          <a class="btn cert-btn" href="sertifikat/sertifikat-toefl.pdf" target="_blank" rel="noopener noreferrer"
+             data-en="View TOEFL Certificate (PDF)" data-id="Lihat Sertifikat TOEFL (PDF)">View TOEFL Certificate (PDF)</a>
+        </article>
+
+        <article class="cert-card reveal">
+          <div>
+            <div class="cert-head">
+              <div class="cert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+              </div>
+              <span class="cert-badge" data-en="Competency" data-id="Kompetensi">Competency</span>
+            </div>
+            <h3 data-en="Competency Certificate" data-id="Sertifikat Kompetensi">Competency Certificate</h3>
+            <p data-en="Supporting technical competency certificate document in PDF format."
+               data-id="Dokumen sertifikat kompetensi pendukung dalam format PDF.">
+              Supporting technical competency certificate document in PDF format.
+            </p>
+          </div>
+          <a class="btn cert-btn" href="sertifikat/sertifikat-kompetensi.pdf" target="_blank" rel="noopener noreferrer"
+             data-en="View Competency Certificate (PDF)" data-id="Lihat Sertifikat Kompetensi (PDF)">View Competency Certificate (PDF)</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-light contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span>07</span>
+          <h2 data-en="Let's connect" data-id="Mari terhubung">Let's connect</h2>
+        </div>
+        <div class="contact-box reveal">
+          <h3 data-en="Open to opportunities and meaningful collaborations." data-id="Terbuka untuk peluang dan kolaborasi yang bermakna.">Open to opportunities and meaningful collaborations.</h3>
+          <p data-en="For professional inquiries, project discussions, or entry-level opportunities, feel free to reach out."
+             data-id="Untuk kebutuhan profesional, diskusi proyek, atau peluang entry-level, silakan hubungi saya.">
+            For professional inquiries, project discussions, or entry-level opportunities, feel free to reach out.
+          </p>
+          <div class="contact-actions">
+            <a class="email-link" href="mailto:abdulhabib.hasibuan.id@gmail.com">abdulhabib.hasibuan.id@gmail.com ↗</a>
+            <a class="btn secondary" href="https://github.com/DRKNETKING" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer><div class="container"><span>© 2026 Abdulhabib Hasibuan</span><span>Built with HTML, CSS & JavaScript</span></div></footer>
-  <script src="script.js"></script>
+  <footer>
+    <div class="container">
+      <span>© 2026 Abdulhabib Hasibuan</span>
+      <span>Built with HTML, CSS &amp; JavaScript</span>
+    </div>
+  </footer>
 
-<section id="sertifikat" class="section container">
-  <div class="section-heading">
-    <span>06</span>
-    <h2 data-en="Certificates & Supporting Documents"
-        data-id="Sertifikat & Dokumen Pendukung">Sertifikat & Dokumen Pendukung</h2>
-  </div>
-  <p class="certificate-intro"
-     data-en="Supporting certificates and documents are available through the links below."
-     data-id="Dokumen sertifikat pendukung dapat dilihat melalui tautan berikut.">
-     Dokumen sertifikat pendukung dapat dilihat melalui tautan berikut.
-  </p>
-  <div class="certificate-links">
-<a href="sertifikat/sertifikat-bnsp.pdf" target="_blank" rel="noopener noreferrer">🏅 Lihat Sertifikat Kompetensi BNSP</a>
-    <a href="sertifikat/sertifikat-kompetensi.pdf"
-       target="_blank" rel="noopener noreferrer">
-       📜 Lihat Sertifikat Kompetensi
-    </a>
-    <a href="sertifikat/sertifikat-toefl.pdf"
-       target="_blank" rel="noopener noreferrer">
-       📄 Lihat Sertifikat TOEFL
-    </a>
-  </div>
-</section>
-
+  <script src="script.js" defer></script>
 </body>
 </html>
